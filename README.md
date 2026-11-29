@@ -20,8 +20,8 @@ Plasma 6.8 (`plasma-desktop` 6.8.x). Each release tracks one Plasma minor versio
 **Manual:**
 
 ```bash
-git clone https://github.com/SakridLyfe/IconToggle.git
-cp -r IconToggle/package ~/.local/share/plasma/plasmoids/io.github.sakridlyfe.icontoggle
+git clone https://github.com/SakridLyfe/icontoggle.git
+cp -r icontoggle/package ~/.local/share/plasma/plasmoids/io.github.sakridlyfe.icontoggle
 ```
 
 Then right-click the desktop → **Desktop and Wallpaper** → **Layout** → **IconToggle**, on each screen.

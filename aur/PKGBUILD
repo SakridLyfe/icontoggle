@@ -5,15 +5,15 @@ pkgver=1.0.0
 pkgrel=1
 pkgdesc="Plasma desktop (Folder View) where double-clicking empty space hides or shows the icons, like Fences Quick-Hide"
 arch=('any')
-url="https://github.com/SakridLyfe/IconToggle"
+url="https://github.com/SakridLyfe/icontoggle"
 license=('GPL-2.0-or-later')
 # Built from Plasma 6.8's Folder View; bump this range with each Plasma minor release.
 depends=('plasma-desktop>=6.8' 'plasma-desktop<6.9')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP') # replace with the real sum (updpkgsums) once the IconToggle v1.0.0 tag is on GitHub
+sha256sums=('SKIP')
 
 package() {
-    cd "IconToggle-$pkgver"
+    cd "icontoggle-$pkgver"
     install -dm755 "$pkgdir/usr/share/plasma/plasmoids"
     cp -r package "$pkgdir/usr/share/plasma/plasmoids/$_id"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
