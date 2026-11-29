@@ -12,6 +12,9 @@ Layout
                  (git-ignored: personal config, never published)
   aur/           PKGBUILD + .SRCINFO for the AUR package icontoggle
   README.md, LICENSE   public-facing docs (GPL-2.0-or-later)
+  build-plasmoid.sh    builds dist/icontoggle-<version>.plasmoid (KDE Store upload)
+  store/               KDE Store listing text to paste into store.kde.org
+  dist/                built .plasmoid files (git-ignored)
   github.txt     this log
 
 Restore on a new machine: copy this folder back, run ./install.sh
@@ -19,6 +22,20 @@ Restore on a new machine: copy this folder back, run ./install.sh
 
 Commit log (newest first)
 =========================
+
+commit 0010  (2026-11-28)
+    Release 1.0.1: KDE Store / Discover prep   (tag v1.0.1)
+
+    Why: Discover's Plasma Addons section pulls from the KDE Store (not the AUR).
+    M package/metadata.json  author SakridLyfe, Website + BugReportUrl -> GitHub,
+      friendlier description, version 1.0.1
+    A build-plasmoid.sh  -> dist/icontoggle-1.0.1.plasmoid (44 KB); test install with
+      kpackagetool6 into a temp folder: OK
+    A store/kde-store-listing.md  category, fields, description (OLED + clean desktop),
+      changelog, screenshot checklist
+    M README.md  Discover/KDE Store install line, OLED note
+    M aur/PKGBUILD, .SRCINFO  pkgver 1.0.1, real sha256; makepkg from GitHub: Passed
+    - Next (owner): KDE Store account, screenshots, upload the .plasmoid.
 
 commit 0009  (2026-11-28)
     Published as IconToggle: https://github.com/SakridLyfe/icontoggle
