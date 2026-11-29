@@ -1,0 +1,26 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Eike Hein (Folder View)"
+            },
+            {
+                "Name": "DoubleTake modifications"
+            }
+        ],
+        "Category": "File System",
+        "Description": "Folder View desktop: double-click empty space to hide or show icons",
+        "EnabledByDefault": true,
+        "Icon": "user-desktop",
+        "Id": "io.github.sakridlyfe.doubletake",
+        "License": "GPL-2.0+",
+        "Name": "DoubleTake",
+        "Version": "1.0.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-ContainmentType": "Desktop",
+    "X-Plasma-DropMimeTypes": [
+        "inode/directory"
+    ]
+}

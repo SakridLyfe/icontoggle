@@ -1,0 +1,88 @@
+DoubleTake
+==========
+Fences-style "double-click the empty desktop to hide/show icons" for KDE Plasma 6.
+A lightly modified copy of Plasma's own Folder View desktop (plasma-desktop 6.8.3).
+
+Layout
+------
+  package/       the Plasma desktop package (live install: symlinked into
+                 ~/.local/share/plasma/plasmoids/io.github.sakridlyfe.doubletake)
+  install.sh     ./install.sh | --link | --uninstall
+  backup/        copies of plasma-org.kde.plasma.desktop-appletsrc taken before each switch
+                 (git-ignored: personal config, never published)
+  aur/           PKGBUILD + .SRCINFO for the AUR package plasma6-applets-doubletake
+  README.md, LICENSE   public-facing docs (GPL-2.0-or-later)
+  github.txt     this log
+
+Restore on a new machine: copy this folder back, run ./install.sh
+
+
+Commit log (newest first)
+=========================
+
+commit 0006  (2026-11-28)
+    Prepare for publishing (GitHub, AUR, KDE Store)
+
+    - Plugin ID local.doubletake.desktop -> io.github.sakridlyfe.doubletake
+      (package, main.qml isFolder check, install.sh, live desktops on all 3 screens).
+    A LICENSE (GPL-2.0-or-later), README.md, .gitignore (backup/, Nextcloud sync files)
+    A aur/PKGBUILD, aur/.SRCINFO  (pkg plasma6-applets-doubletake, depends
+      plasma-desktop>=6.8 <6.9; sha256sums SKIP until the GitHub tag exists)
+    - Test build with makepkg: OK, installs to /usr/share/plasma/plasmoids/<id>
+    - Git repo initialized (branch main, tag v1.0.0), author SakridLyfe with the
+      GitHub noreply email. Not pushed yet.
+
+commit 0005  (2026-11-28)
+    Verified by hand: double-clicking empty desktop space hides/shows icons. v1.0.0 done.
+
+commit 0004  (2026-11-28)
+    Install script, verified on 3 screens
+
+    - install.sh links package/ into ~/.local/share/plasma/plasmoids and switches every
+      desktop whose plugin is org.kde.plasma.folder to local.doubletake.desktop by editing
+      plasma-org.kde.plasma.desktop-appletsrc while plasmashell is stopped. Your icon
+      positions and settings are kept because the containment IDs don't change.
+    - --uninstall switches back to Folder View and removes the link.
+    - Tested: plasmashell loads DoubleTake on screens 0, 1, 2 with no QML errors;
+      the iconsHidden setting is written for each desktop.
+
+commit 0003  (2026-11-28)
+    Right-click menu fallback
+
+    M package/contents/ui/FolderViewLayer.qml
+      + "Hide Desktop Icons" / "Show Desktop Icons" entry in the desktop right-click menu,
+        in case the icons are hidden and a double-click doesn't land.
+
+commit 0002  (2026-11-28)
+    Double-click empty space toggles icons on all screens
+
+    M package/contents/ui/FolderView.qml
+      + MouseEventListener has no double-click signal, so two left clicks on empty
+        space within the system double-click interval and drag distance count as one.
+        Clicks on icons and clicks with Ctrl/Shift keep their normal behaviour.
+      + Icon grid fades out/in (Kirigami longDuration) and is invisible while hidden.
+      + While hidden: presses ignore invisible icons, no rubber-band selection,
+        selection is cleared. Right-click desktop menu still works.
+      + Only the desktop itself reacts (not Folder View widgets or folder popups).
+    A package/contents/ui/code/DoubleTakeSync.js
+      + Shared listener list so one double-click hides/shows icons on every screen.
+    M package/contents/config/main.xml
+      + iconsHidden (Bool, hidden) so the state survives reboots / Plasma restarts.
+
+commit 0001  (2026-11-28)
+    Fork Folder View as DoubleTake
+
+    A package/  copied from /usr/share/plasma/plasmoids/org.kde.desktopcontainment
+    M package/metadata.json  Id local.doubletake.desktop, Name DoubleTake, v1.0.0
+    M package/contents/ui/main.qml  treat local.doubletake.desktop as a Folder View
+      (isFolder), otherwise the icons never load.
+
+
+Maintenance notes
+-----------------
+- After a big Plasma update (6.x -> 6.y), if the desktop goes blank or acts oddly:
+  re-copy /usr/share/plasma/plasmoids/org.kde.desktopcontainment over package/
+  and re-apply the edits marked "DoubleTake" (grep -rn DoubleTake package/).
+  Emergency fallback: ./install.sh --uninstall
+- Toggle from a terminal (e.g. for a shortcut):
+  qdbus6 org.kde.plasmashell /PlasmaShell evaluateScript 'desktops().forEach(function(d){d.currentConfigGroup=["General"];d.writeConfig("iconsHidden",true);d.reloadConfig();})'

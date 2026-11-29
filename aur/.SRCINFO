@@ -1,0 +1,13 @@
+pkgbase = plasma6-applets-doubletake
+	pkgdesc = Plasma desktop (Folder View) where double-clicking empty space hides or shows the icons, like Fences Quick-Hide
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/SakridLyfe/DoubleTake
+	arch = any
+	license = GPL-2.0-or-later
+	depends = plasma-desktop>=6.8
+	depends = plasma-desktop<6.9
+	source = plasma6-applets-doubletake-1.0.0.tar.gz::https://github.com/SakridLyfe/DoubleTake/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = SKIP
+
+pkgname = plasma6-applets-doubletake

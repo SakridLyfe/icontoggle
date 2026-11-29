@@ -1,0 +1,7 @@
+backup/
+*.pkg.tar.*
+/build/
+# Nextcloud sync client files
+.nextcloudsync.log
+.sync_*
+.owncloudsync.log
