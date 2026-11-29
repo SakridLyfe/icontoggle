@@ -2,12 +2,12 @@ pkgbase = icontoggle
 	pkgdesc = Plasma desktop (Folder View) where double-clicking empty space hides or shows the icons, like Fences Quick-Hide
 	pkgver = 1.0.0
 	pkgrel = 1
-	url = https://github.com/SakridLyfe/IconToggle
+	url = https://github.com/SakridLyfe/icontoggle
 	arch = any
 	license = GPL-2.0-or-later
 	depends = plasma-desktop>=6.8
 	depends = plasma-desktop<6.9
-	source = icontoggle-1.0.0.tar.gz::https://github.com/SakridLyfe/IconToggle/archive/refs/tags/v1.0.0.tar.gz
-	sha256sums = SKIP
+	source = icontoggle-1.0.0.tar.gz::https://github.com/SakridLyfe/icontoggle/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = 47e501a3d2d0b86ad2f9b71dca68bc69c242e72d0448cb0676169f6e6bb01ee8
 
 pkgname = icontoggle

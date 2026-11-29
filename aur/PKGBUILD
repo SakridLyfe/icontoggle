@@ -10,7 +10,7 @@ license=('GPL-2.0-or-later')
 # Built from Plasma 6.8's Folder View; bump this range with each Plasma minor release.
 depends=('plasma-desktop>=6.8' 'plasma-desktop<6.9')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('47e501a3d2d0b86ad2f9b71dca68bc69c242e72d0448cb0676169f6e6bb01ee8')
 
 package() {
     cd "icontoggle-$pkgver"

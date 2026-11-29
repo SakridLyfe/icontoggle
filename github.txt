@@ -20,6 +20,17 @@ Restore on a new machine: copy this folder back, run ./install.sh
 Commit log (newest first)
 =========================
 
+commit 0009  (2026-11-28)
+    Published as IconToggle: https://github.com/SakridLyfe/icontoggle
+
+    - New repo (lowercase "icontoggle"); full history pushed, remote origin switched.
+    - v1.0.0 re-tagged on the IconToggle code (old DoubleTake tag removed locally).
+    M aur/PKGBUILD, aur/.SRCINFO  url + source dir -> icontoggle, real sha256 of the new
+      v1.0.0 tarball; makepkg build from the GitHub download: checksum Passed, build OK.
+    M README.md  clone URL -> icontoggle
+    - Old repo github.com/SakridLyfe/DoubleTake still exists with the old tag; archive or
+      delete it on GitHub.
+
 commit 0008  (2026-11-28)
     Rename DoubleTake -> IconToggle
 
@@ -33,7 +44,6 @@ commit 0008  (2026-11-28)
       url github.com/SakridLyfe/IconToggle; sha256 back to SKIP until the new tag exists.
     M README.md, install.sh
     - Local folder is still ~/Projects/DoubleTake (it is a Nextcloud sync root).
-    - Pending: GitHub repo rename DoubleTake -> IconToggle, then push + v1.0.0 tag.
 
 commit 0007  (2026-11-28)
     Published to GitHub: https://github.com/SakridLyfe/DoubleTake
