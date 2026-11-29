@@ -1,7 +1,7 @@
 # Maintainer: SakridLyfe
 pkgname=icontoggle
 _id=io.github.sakridlyfe.icontoggle
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Plasma desktop (Folder View) where double-clicking empty space hides or shows the icons, like Fences Quick-Hide"
 arch=('any')

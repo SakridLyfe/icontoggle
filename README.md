@@ -9,11 +9,15 @@ IconToggle is a lightly modified copy of Plasma's own Folder View desktop, so ic
 - Right-click the desktop for a **Hide Desktop Icons** / **Show Desktop Icons** fallback.
 - The hidden state is remembered across reboots.
 
+Handy on OLED monitors (no static icons on screen all day) and for a cleaner-looking desktop.
+
 ## Requirements
 
 Plasma 6.8 (`plasma-desktop` 6.8.x). Each release tracks one Plasma minor version, because it is built from that version's Folder View.
 
 ## Install
+
+**Discover / KDE Store:** search for IconToggle in Discover → Plasma Addons, or in Get New Widgets (coming soon)
 
 **Arch (AUR):** `icontoggle` (coming soon)
 

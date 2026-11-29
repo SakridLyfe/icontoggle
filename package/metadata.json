@@ -3,20 +3,22 @@
     "KPlugin": {
         "Authors": [
             {
-                "Name": "Eike Hein (Folder View)"
+                "Name": "SakridLyfe"
             },
             {
-                "Name": "IconToggle modifications"
+                "Name": "Eike Hein (original Folder View)"
             }
         ],
         "Category": "File System",
-        "Description": "Folder View desktop: double-click empty space to hide or show icons",
+        "Description": "Desktop icons that hide and show with a double-click on empty space",
         "EnabledByDefault": true,
         "Icon": "user-desktop",
         "Id": "io.github.sakridlyfe.icontoggle",
         "License": "GPL-2.0+",
         "Name": "IconToggle",
-        "Version": "1.0.0"
+        "Version": "1.0.1",
+        "Website": "https://github.com/SakridLyfe/icontoggle",
+        "BugReportUrl": "https://github.com/SakridLyfe/icontoggle/issues"
     },
     "X-Plasma-API-Minimum-Version": "6.0",
     "X-Plasma-ContainmentType": "Desktop",

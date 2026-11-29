@@ -28,8 +28,7 @@ commit 0009  (2026-11-28)
     M aur/PKGBUILD, aur/.SRCINFO  url + source dir -> icontoggle, real sha256 of the new
       v1.0.0 tarball; makepkg build from the GitHub download: checksum Passed, build OK.
     M README.md  clone URL -> icontoggle
-    - Old repo github.com/SakridLyfe/DoubleTake still exists with the old tag; archive or
-      delete it on GitHub.
+    - Old repo github.com/SakridLyfe/DoubleTake deleted by owner.
 
 commit 0008  (2026-11-28)
     Rename DoubleTake -> IconToggle
