@@ -135,7 +135,7 @@
       <label>Show hidden files.</label>
       <default>false</default>
     </entry>
-    <!-- DoubleTake -->
+    <!-- IconToggle -->
     <entry name="iconsHidden" type="Bool" hidden="true">
       <label>Desktop icons are hidden (toggled by double-clicking empty desktop space).</label>
       <default>false</default>

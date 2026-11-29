@@ -50,7 +50,7 @@ ContainmentItem {
     LayoutMirroring.enabled: Application.layoutDirection === Qt.RightToLeft
     LayoutMirroring.childrenInherit: true
 
-    property bool isFolder: (Plasmoid.pluginName === "org.kde.plasma.folder" || Plasmoid.pluginName === "io.github.sakridlyfe.doubletake") // DoubleTake
+    property bool isFolder: (Plasmoid.pluginName === "org.kde.plasma.folder" || Plasmoid.pluginName === "io.github.sakridlyfe.icontoggle") // IconToggle
     property bool isContainment: Plasmoid.isContainment
     property bool inPanel: (Plasmoid.location !== PlasmaCore.Types.Floating)
     property bool useListViewMode: inPanel && Plasmoid.configuration.viewMode === 0

@@ -1,4 +1,4 @@
-DoubleTake
+IconToggle  (formerly DoubleTake)
 ==========
 Fences-style "double-click the empty desktop to hide/show icons" for KDE Plasma 6.
 A lightly modified copy of Plasma's own Folder View desktop (plasma-desktop 6.8.3).
@@ -6,11 +6,11 @@ A lightly modified copy of Plasma's own Folder View desktop (plasma-desktop 6.8.
 Layout
 ------
   package/       the Plasma desktop package (live install: symlinked into
-                 ~/.local/share/plasma/plasmoids/io.github.sakridlyfe.doubletake)
+                 ~/.local/share/plasma/plasmoids/io.github.sakridlyfe.icontoggle)
   install.sh     ./install.sh | --link | --uninstall
   backup/        copies of plasma-org.kde.plasma.desktop-appletsrc taken before each switch
                  (git-ignored: personal config, never published)
-  aur/           PKGBUILD + .SRCINFO for the AUR package plasma6-applets-doubletake
+  aur/           PKGBUILD + .SRCINFO for the AUR package icontoggle
   README.md, LICENSE   public-facing docs (GPL-2.0-or-later)
   github.txt     this log
 
@@ -19,6 +19,21 @@ Restore on a new machine: copy this folder back, run ./install.sh
 
 Commit log (newest first)
 =========================
+
+commit 0008  (2026-11-28)
+    Rename DoubleTake -> IconToggle
+
+    Why: "doubletake" is taken on the AUR (an AirPlay tool) and in COPR; "Double-Take"
+    was also a commercial product. "icontoggle" was free on AUR, COPR and KDE Store.
+    - Plugin ID io.github.sakridlyfe.doubletake -> io.github.sakridlyfe.icontoggle,
+      display name IconToggle; live desktops on all 3 screens switched, no errors.
+    R package/contents/ui/code/DoubleTakeSync.js -> IconToggleSync.js
+    M QML identifiers/markers doubleTake* -> iconToggle*, "DoubleTake" -> "IconToggle"
+    M aur/PKGBUILD  pkgname plasma6-applets-doubletake -> icontoggle (yay -S icontoggle),
+      url github.com/SakridLyfe/IconToggle; sha256 back to SKIP until the new tag exists.
+    M README.md, install.sh
+    - Local folder is still ~/Projects/DoubleTake (it is a Nextcloud sync root).
+    - Pending: GitHub repo rename DoubleTake -> IconToggle, then push + v1.0.0 tag.
 
 commit 0007  (2026-11-28)
     Published to GitHub: https://github.com/SakridLyfe/DoubleTake

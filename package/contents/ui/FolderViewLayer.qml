@@ -15,7 +15,7 @@ import org.kde.config // for KAuthorized
 import org.kde.kirigami as Kirigami
 
 import org.kde.private.desktopcontainment.folder as Folder
-import "code/DoubleTakeSync.js" as DoubleTakeSync // DoubleTake
+import "code/IconToggleSync.js" as IconToggleSync // IconToggle
 
 FocusScope {
     id: folderViewLayerComponent
@@ -363,12 +363,12 @@ FocusScope {
         id: actionSeparator
         isSeparator: true
     }
-    // DoubleTake: menu fallback for the double-click toggle
+    // IconToggle: menu fallback for the double-click toggle
     PlasmaCore.Action {
-        id: doubleTakeAction
+        id: iconToggleAction
         text: folderView.iconsHidden ? "Show Desktop Icons" : "Hide Desktop Icons"
         icon.name: folderView.iconsHidden ? "view-visible" : "view-hidden"
-        onTriggered: DoubleTakeSync.setHidden(!folderView.iconsHidden)
+        onTriggered: IconToggleSync.setHidden(!folderView.iconsHidden)
     }
 
     Component.onCompleted: {
@@ -387,7 +387,7 @@ FocusScope {
 
         Plasmoid.contextualActions.push(actionSeparator);
         if (Plasmoid.isContainment) {
-            Plasmoid.contextualActions.push(doubleTakeAction); // DoubleTake
+            Plasmoid.contextualActions.push(iconToggleAction); // IconToggle
         }
 
         Plasmoid.contextualActionsAboutToShow.connect(updateContextualActions);

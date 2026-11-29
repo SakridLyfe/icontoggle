@@ -1,19 +1,19 @@
 # Maintainer: SakridLyfe
-pkgname=plasma6-applets-doubletake
-_id=io.github.sakridlyfe.doubletake
+pkgname=icontoggle
+_id=io.github.sakridlyfe.icontoggle
 pkgver=1.0.0
 pkgrel=1
 pkgdesc="Plasma desktop (Folder View) where double-clicking empty space hides or shows the icons, like Fences Quick-Hide"
 arch=('any')
-url="https://github.com/SakridLyfe/DoubleTake"
+url="https://github.com/SakridLyfe/IconToggle"
 license=('GPL-2.0-or-later')
 # Built from Plasma 6.8's Folder View; bump this range with each Plasma minor release.
 depends=('plasma-desktop>=6.8' 'plasma-desktop<6.9')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('12b09b2a9f2492041d960f43782455065caf27acab0d58d0207386c9ae08a9fd')
+sha256sums=('SKIP') # replace with the real sum (updpkgsums) once the IconToggle v1.0.0 tag is on GitHub
 
 package() {
-    cd "DoubleTake-$pkgver"
+    cd "IconToggle-$pkgver"
     install -dm755 "$pkgdir/usr/share/plasma/plasmoids"
     cp -r package "$pkgdir/usr/share/plasma/plasmoids/$_id"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"

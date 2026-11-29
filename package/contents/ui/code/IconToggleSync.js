@@ -1,4 +1,4 @@
-// DoubleTake: shares the hidden/shown state between the desktops on every screen.
+// IconToggle: shares the hidden/shown state between the desktops on every screen.
 // A .pragma library is loaded once per QML engine, so all desktop instances see the same list.
 .pragma library
 

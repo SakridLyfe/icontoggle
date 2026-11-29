@@ -16,7 +16,7 @@ import org.kde.kquickcontrolsaddons
 
 import org.kde.private.desktopcontainment.folder as Folder
 import "code/FolderTools.js" as FolderTools
-import "code/DoubleTakeSync.js" as DoubleTakeSync // DoubleTake
+import "code/IconToggleSync.js" as IconToggleSync // IconToggle
 
 FocusScope {
     id: main
@@ -60,16 +60,16 @@ FocusScope {
     readonly property bool krunnerAvailable: Folder.KRunnerChecker.krunnerAvailable
     readonly property BackButtonItem backButton: backButtonLoader.item as BackButtonItem
 
-    // ---- DoubleTake: double-click empty desktop space to hide/show icons ----
+    // ---- IconToggle: double-click empty desktop space to hide/show icons ----
     // Only the desktop itself (not folder popups or Folder View widgets) reacts.
-    readonly property bool doubleTakeActive: Plasmoid.isContainment && main.isRootView
-    readonly property bool iconsHidden: doubleTakeActive && Plasmoid.configuration.iconsHidden
-    property double doubleTakeLastClick: 0
-    property point doubleTakeLastPos: Qt.point(-1, -1)
-    property var doubleTakeListener: null
+    readonly property bool iconToggleActive: Plasmoid.isContainment && main.isRootView
+    readonly property bool iconsHidden: iconToggleActive && Plasmoid.configuration.iconsHidden
+    property double iconToggleLastClick: 0
+    property point iconToggleLastPos: Qt.point(-1, -1)
+    property var iconToggleListener: null
 
     function applyIconsHidden(hidden: bool) {
-        if (!doubleTakeActive) {
+        if (!iconToggleActive) {
             return;
         }
         if (hidden) {
@@ -83,39 +83,39 @@ FocusScope {
     }
 
     // Called from listener.onClicked. Returns true when the click completed a toggle.
-    function doubleTakeClick(mouse) : bool {
-        if (!doubleTakeActive || mouse.button !== Qt.LeftButton || mouse.modifiers !== Qt.NoModifier) {
-            doubleTakeLastClick = 0;
+    function iconToggleClick(mouse) : bool {
+        if (!iconToggleActive || mouse.button !== Qt.LeftButton || mouse.modifiers !== Qt.NoModifier) {
+            iconToggleLastClick = 0;
             return false;
         }
         if (!iconsHidden) {
             const cPos = listener.mapToItem(gridView.contentItem, mouse.x, mouse.y);
             const item = gridView.safeItemAt(cPos.x, cPos.y);
             if (item && !item.blank) {
-                doubleTakeLastClick = 0; // clicks on icons keep their normal behaviour
+                iconToggleLastClick = 0; // clicks on icons keep their normal behaviour
                 return false;
             }
         }
         const now = Date.now();
         const slop = Application.styleHints.startDragDistance;
-        if (now - doubleTakeLastClick <= Application.styleHints.mouseDoubleClickInterval
-            && Math.abs(mouse.x - doubleTakeLastPos.x) <= slop
-            && Math.abs(mouse.y - doubleTakeLastPos.y) <= slop) {
-            doubleTakeLastClick = 0;
-            DoubleTakeSync.setHidden(!iconsHidden); // toggles every screen's desktop
+        if (now - iconToggleLastClick <= Application.styleHints.mouseDoubleClickInterval
+            && Math.abs(mouse.x - iconToggleLastPos.x) <= slop
+            && Math.abs(mouse.y - iconToggleLastPos.y) <= slop) {
+            iconToggleLastClick = 0;
+            IconToggleSync.setHidden(!iconsHidden); // toggles every screen's desktop
             return true;
         }
-        doubleTakeLastClick = now;
-        doubleTakeLastPos = Qt.point(mouse.x, mouse.y);
+        iconToggleLastClick = now;
+        iconToggleLastPos = Qt.point(mouse.x, mouse.y);
         return false;
     }
 
     Component.onCompleted: {
-        doubleTakeListener = hidden => main.applyIconsHidden(hidden);
-        DoubleTakeSync.register(doubleTakeListener);
+        iconToggleListener = hidden => main.applyIconsHidden(hidden);
+        IconToggleSync.register(iconToggleListener);
     }
-    Component.onDestruction: DoubleTakeSync.unregister(doubleTakeListener)
-    // ---- end DoubleTake ----
+    Component.onDestruction: IconToggleSync.unregister(iconToggleListener)
+    // ---- end IconToggle ----
     property var dialog: null
     property RenameEditor editor: null
     property string searchString: ""
@@ -308,7 +308,7 @@ FocusScope {
 
             const mappedPos = mapToItem(gridView.contentItem, mouse.x, mouse.y)
             const index = gridView.safeIndexAt(mappedPos.x, mappedPos.y);
-            const indexItem = main.iconsHidden ? null : gridView.itemAtIndex(index) as FolderItemDelegate; // DoubleTake
+            const indexItem = main.iconsHidden ? null : gridView.itemAtIndex(index) as FolderItemDelegate; // IconToggle
 
             if (indexItem && indexItem.iconArea) { // update position in case of touch or untriggered hover
                 gridView.currentIndex = index;
@@ -413,7 +413,7 @@ FocusScope {
                 return;
             }
 
-            if (main.doubleTakeClick(mouse)) { // DoubleTake
+            if (main.iconToggleClick(mouse)) { // IconToggle
                 return;
             }
 
@@ -707,7 +707,7 @@ FocusScope {
                 clip: true
                 anchors.fill: parent
 
-                // DoubleTake: fade icons out/in
+                // IconToggle: fade icons out/in
                 opacity: main.iconsHidden ? 0 : 1
                 visible: opacity > 0
                 Behavior on opacity {

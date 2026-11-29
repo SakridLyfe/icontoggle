@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# DoubleTake installer
-#   ./install.sh            link the package into Plasma and switch every desktop to DoubleTake
+# IconToggle installer
+#   ./install.sh            link the package into Plasma and switch every desktop to IconToggle
 #   ./install.sh --link     only link the package (pick it yourself in Desktop and Wallpaper > Layout)
 #   ./install.sh --uninstall switch desktops back to Folder View and remove the link
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
-ID="io.github.sakridlyfe.doubletake"
+ID="io.github.sakridlyfe.icontoggle"
 LINK="$HOME/.local/share/plasma/plasmoids/$ID"
 RC="$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"
 
@@ -23,14 +23,14 @@ case "${1:-}" in
     --uninstall)
         switch_desktops "$ID" "org.kde.plasma.folder"
         rm -f "$LINK"
-        echo "DoubleTake removed; desktops are back on Folder View."
+        echo "IconToggle removed; desktops are back on Folder View."
         ;;
     *)
         ln -sfn "$HERE/package" "$LINK"
         echo "Linked $LINK -> $HERE/package"
         if [[ "${1:-}" != "--link" ]]; then
             switch_desktops "org.kde.plasma.folder" "$ID"
-            echo "All Folder View desktops switched to DoubleTake."
+            echo "All Folder View desktops switched to IconToggle."
         fi
         ;;
 esac
