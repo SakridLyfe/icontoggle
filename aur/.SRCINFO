@@ -8,6 +8,6 @@ pkgbase = plasma6-applets-doubletake
 	depends = plasma-desktop>=6.8
 	depends = plasma-desktop<6.9
 	source = plasma6-applets-doubletake-1.0.0.tar.gz::https://github.com/SakridLyfe/DoubleTake/archive/refs/tags/v1.0.0.tar.gz
-	sha256sums = SKIP
+	sha256sums = 12b09b2a9f2492041d960f43782455065caf27acab0d58d0207386c9ae08a9fd
 
 pkgname = plasma6-applets-doubletake

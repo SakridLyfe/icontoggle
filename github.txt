@@ -20,6 +20,14 @@ Restore on a new machine: copy this folder back, run ./install.sh
 Commit log (newest first)
 =========================
 
+commit 0007  (2026-11-28)
+    Published to GitHub: https://github.com/SakridLyfe/DoubleTake
+
+    - Pushed main + tag v1.0.0 over SSH (key id_ed25519 added to GitHub).
+    M aur/PKGBUILD, aur/.SRCINFO  real sha256 of the v1.0.0 GitHub tarball;
+      makepkg build from the GitHub download: checksum Passed, build OK.
+    - Next: AUR upload once registration reopens; optional KDE Store upload.
+
 commit 0006  (2026-11-28)
     Prepare for publishing (GitHub, AUR, KDE Store)
 
@@ -30,7 +38,7 @@ commit 0006  (2026-11-28)
       plasma-desktop>=6.8 <6.9; sha256sums SKIP until the GitHub tag exists)
     - Test build with makepkg: OK, installs to /usr/share/plasma/plasmoids/<id>
     - Git repo initialized (branch main, tag v1.0.0), author SakridLyfe with the
-      GitHub noreply email. Not pushed yet.
+      GitHub noreply email.
 
 commit 0005  (2026-11-28)
     Verified by hand: double-clicking empty desktop space hides/shows icons. v1.0.0 done.
