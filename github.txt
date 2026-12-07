@@ -23,6 +23,21 @@ Restore on a new machine: copy this folder back, run ./install.sh
 Commit log (newest first)
 =========================
 
+commit 0011  (2026-12-07)
+    Project folder moved: ~/Projects/DoubleTake -> ~/Projects/linux-DoubleTake
+
+    Why: ~/Projects now syncs as a whole to Nextcloud /Projects, shared with a Windows PC;
+    linux-* folders are owned by this machine (see ~/Projects/CLAUDE.md). The separate
+    DoubleTake Nextcloud connection and its .sync_* files were removed.
+    - Plasma link ~/.local/share/plasma/plasmoids/io.github.sakridlyfe.icontoggle
+      -> ~/Projects/linux-DoubleTake/package (updated during the move).
+    - No scripts needed changes: install.sh and build-plasmoid.sh use their own location;
+      aur/ files only reference GitHub.
+    - ~/.config/QtProject.conf file-dialog history pointed at the old path; fixed.
+    - dist/ (built .plasmoid files) added to ~/Projects/.sync-exclude.lst.
+    - Verified: plasmashell restarted, IconToggle loads on screens 0-2 from the new path,
+      no QML errors; hide/show setting round-trips on all 3 desktops.
+
 commit 0010  (2026-11-28)
     Release 1.0.1: KDE Store / Discover prep   (tag v1.0.1)
 
